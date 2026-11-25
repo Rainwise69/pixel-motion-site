@@ -75,19 +75,22 @@ test('An arbitrary enviado query cannot show success or create analytics events'
   }
 });
 
-function setupAnalytics() {
-  let stored = null; const head = new Element(); const body = new Element(); const footer = new Element(); const listeners = {};
+function setupAnalytics({ pixel = '', old = null } = {}) {
+  const store = { pm_analytics_consent: old }; let stored = null; const head = new Element(); const body = new Element(); const footer = new Element(); const listeners = {};
   const banner = new Element(); const reject = new Element(); const accept = new Element();
   banner.querySelector = s => s.includes('reject') ? reject : accept; banner.remove = () => {};
   footer.querySelector = () => null;
   const document = { head, body, querySelector: s => s === '.pm-consent' ? banner : footer,
     createElement: tag => tag === 'section' ? banner : new Element(), addEventListener: (k, fn) => listeners[k] = fn };
   const window = {};
-  vm.runInNewContext(fs.readFileSync(`${repo}/analytics-consent.js`, 'utf8'), {
-    document, window, location: { pathname: '/', search: '' }, localStorage: { getItem: () => stored, setItem: (_k, value) => stored = value },
+  const source = fs.readFileSync(`${repo}/analytics-consent.js`, 'utf8');
+  assert.equal(source.split("const META_PIXEL_ID = '").length, 2);
+  vm.runInNewContext(pixel ? source.replace(/const META_PIXEL_ID = '[^']*'/, `const META_PIXEL_ID = '${pixel}'`) : source.replace(/const META_PIXEL_ID = '[^']*'/, "const META_PIXEL_ID = ''"), {
+    document, window, location: { pathname: '/', search: '' },
+    localStorage: { getItem: key => key === 'pm_analytics_consent' ? store.pm_analytics_consent : stored, setItem: (_k, value) => stored = value },
   });
   listeners.DOMContentLoaded();
-  return { window, head, reject: () => reject.listeners.click(), accept: () => accept.listeners.click(), click: href => listeners.click({ target: { closest: () => ({ getAttribute: () => href, textContent: 'Contactar' }) } }) };
+  return { window, head, body, saved: () => stored, reject: () => reject.listeners.click(), accept: () => accept.listeners.click(), click: href => listeners.click({ target: { closest: () => ({ getAttribute: () => href, textContent: 'Contactar' }) } }) };
 }
 test('Contact clicks need consent and use contact_click, never generate_lead', () => {
   const app = setupAnalytics(); app.click('https://wa.me/351913667443');
@@ -107,6 +110,33 @@ test('Revoke and reaccept applies consent again without injecting a second GA sc
   assert.equal(app.window.dataLayer.filter(args => args[0] === 'event').length, 1);
   const updates = app.window.dataLayer.filter(args => args[0] === 'consent' && args[1] === 'update');
   assert.equal(updates.at(-1)[2].analytics_storage, 'granted');
+});
+test('Meta measurement loads only after consent and sends PageView and Contact', () => {
+  const app = setupAnalytics({ pixel: '123456789' }); app.click('https://wa.me/351913667443');
+  assert.equal(app.head.children.length, 0); assert.equal(app.window.fbq, undefined);
+  app.accept(); app.click('https://wa.me/351913667443');
+  assert.equal(app.head.children.length, 2);
+  assert.ok(app.head.children.some(script => script.src === 'https://connect.facebook.net/en_US/fbevents.js'));
+  const calls = JSON.parse(JSON.stringify(app.window.fbq.queue.map(args => Array.from(args))));
+  assert.deepEqual(calls.filter(args => args[0] === 'init'), [['init', '123456789']]);
+  assert.deepEqual(calls.filter(args => args[0] === 'track').map(args => args[1]), ['PageView', 'Contact']);
+  assert.deepEqual(calls.find(args => args[1] === 'Contact')[2], { contact_method: 'whatsapp' });
+  app.reject(); app.click('https://wa.me/351913667443');
+  const after = JSON.parse(JSON.stringify(app.window.fbq.queue.map(args => Array.from(args))));
+  assert.deepEqual(after.at(-1), ['consent', 'revoke']);
+  assert.equal(after.filter(args => args[1] === 'Contact').length, 1);
+  app.accept(); assert.equal(app.head.children.length, 2);
+  assert.equal(app.window.fbq.queue.filter(args => args[0] === 'init').length, 1);
+});
+test('Without a pixel id nothing from Meta is loaded', () => {
+  const app = setupAnalytics(); app.accept(); app.click('https://wa.me/351913667443');
+  assert.equal(app.window.fbq, undefined); assert.equal(app.head.children.length, 1);
+});
+test('Old Google-only consent is asked again; an old refusal stays refused', () => {
+  const accepted = setupAnalytics({ pixel: '123456789', old: 'granted' });
+  assert.equal(accepted.head.children.length, 0); assert.equal(accepted.body.children.length, 1);
+  const refused = setupAnalytics({ pixel: '123456789', old: 'denied' });
+  assert.equal(refused.head.children.length, 0); assert.equal(refused.body.children.length, 0);
 });
 
 function setupMenu() {
