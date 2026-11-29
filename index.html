@@ -457,6 +457,8 @@ function pose(n,rots){const b=B[n];if(!b)return;_d.identity();for(const[ax,an]of
 // os modelos vêm dentro da página (pré-visualização) ou de ficheiros ao lado (site publicado)
 const B64=id=>{const e=document.getElementById(id),s=e?e.textContent.trim():'';return s&&s[0]!=='_'?Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer:null},AS='assets/personagem/';
 const LD=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/').preload());
+// no telemóvel as roupas só se descarregam quando aquele negócio aparece (poupa cerca de 3 MB a quem só espreita)
+const LITE=innerWidth<760;let needBody=null;
 const get=(id,file,ok,ko)=>{const b=B64(id),er=e=>{showErr(e.message||e);ko&&ko()};b?LD.parse(b,'',ok,er):LD.load(AS+file,ok,undefined,er)};
 get('glb',innerWidth<760?'corpo-m.glb':'corpo.glb',gl=>{ // no telemóvel vem uma versão mais leve
  const root=gl.scene,parts={};for(const n of['Body','Head'])parts[n]=root.getObjectByName(n);
@@ -480,8 +482,9 @@ get('glb',innerWidth<760?'corpo-m.glb':'corpo.glb',gl=>{ // no telemóvel vem um
  // os outros corpos chegam a seguir, um de cada vez
  // um de cada vez, e primeiro o do negócio que estiver escolhido
  const NM=['cabeleireiro','restaurante','oficina','clinica'],todo=[1,2,3,4];
- const more=()=>{if(!todo.length)return;const k=todo.indexOf(cur),i=todo.splice(k<0?0:k,1)[0];get('g'+i,'corpo-'+NM[i-1]+'.glb',g2=>{const r=g2.scene;r.traverse(o=>{o.frustumCulled=false;if(o.isMesh){o.material.metalness=0;o.material.envMapIntensity=.45}});bodies[i]={root:r,B:rig(r)};r.visible=false;bodyG.add(r);hold(i);dress();more()},more)};
- more();
+ const one=(i,next)=>get('g'+i,'corpo-'+NM[i-1]+(LITE?'-m':'')+'.glb',g2=>{const r=g2.scene;r.traverse(o=>{o.frustumCulled=false;if(o.isMesh){o.material.metalness=0;o.material.envMapIntensity=.45}});bodies[i]={root:r,B:rig(r)};r.visible=false;bodyG.add(r);hold(i);dress();next&&next()},next);
+ const more=()=>{if(!todo.length)return;const k=todo.indexOf(cur),i=todo.splice(k<0?0:k,1)[0];one(i,more)};
+ if(LITE){needBody=i=>{const k=todo.indexOf(i);if(k<0)return;todo.splice(k,1);one(i);if(i===2)tray()};needBody(cur)}else more();
  const aco=new THREE.MeshPhysicalMaterial({color:0xdfe3ea,metalness:.9,roughness:.25}),ext=(s,d)=>new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:d*.25,bevelSize:d*.25,bevelSegments:3,curveSegments:28});
  // tesoura
  {const pk=new THREE.MeshPhysicalMaterial({color:0xE0457B,roughness:.3,clearcoat:1}),s=new THREE.Group();
@@ -511,7 +514,8 @@ get('glb',innerWidth<760?'corpo-m.glb':'corpo.glb',gl=>{ // no telemóvel vem um
   for(const d of[-1,1]){const f=new THREE.Mesh(new RoundedBoxGeometry(.02,.024,.008,3,.003),cz);f.position.set(d*.055,.1,.0385);m.add(f)}
   const al=new THREE.Mesh(new THREE.TorusGeometry(.034,.008,12,30,Math.PI),new THREE.MeshStandardMaterial({color:0x2b2f3a,roughness:.5}));al.position.y=.132;m.add(al);
   m.rotation.y=-.18;pend[4]=m;hold(4)}
- get('p2','travessa.glb',g2=>{const o=g2.scene;o.scale.setScalar(.2);o.traverse(m=>{if(m.isMesh)m.material.metalness=Math.min(m.material.metalness,.4)});pend[2]=o;hold(2)});
+ function tray(){get('p2','travessa.glb',g2=>{const o=g2.scene;o.scale.setScalar(.2);o.traverse(m=>{if(m.isMesh)m.material.metalness=Math.min(m.material.metalness,.4)});pend[2]=o;hold(2)})}
+ if(!LITE)tray();
  dress();window.__ready=true;
  // chegou: sai a imagem parada e ele cumprimenta
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('stage').classList.add('rdy')));setTimeout(()=>{if(!busy){hopT=1;cheerT=.45}},500);
@@ -519,7 +523,7 @@ get('glb',innerWidth<760?'corpo-m.glb':'corpo.glb',gl=>{ // no telemóvel vem um
 
 // ---------- conversa ----------
 const feed=document.getElementById('feed'),chips=document.getElementById('chips');let cur=0,timers=[],nod=0;
-const chipEls=[...chips.querySelectorAll('.chip')],setChip=()=>chipEls.forEach((x,j)=>x.classList.toggle('on',j===cur));let cyc=true;
+const chipEls=[...chips.querySelectorAll('.chip')],setChip=()=>{chipEls.forEach((x,j)=>x.classList.toggle('on',j===cur));needBody&&needBody(cur)};let cyc=true;
 // botões «Experimentar»: abrem o WhatsApp do assistente com uma mensagem pronta; se a pessoa escolheu um negócio, a mensagem diz qual
 const tryEls=[...document.querySelectorAll('.try,.trym,.tryp')],setTry=()=>{const u='https://wa.me/351913667443?text='+encodeURIComponent(cyc?'Olá, gostava de experimentar o assistente.':BIZ[cur].t);tryEls.forEach(a=>a.href=u)};
 chipEls.forEach((c,i)=>{c.onclick=()=>{cyc=false;cur=i;setChip();setTry();play()}});{const pk=document.getElementById('pick'),hr=document.querySelector('.hero'),f=()=>{const o=scrollY>hr.offsetHeight-innerHeight*.45;pk.classList.toggle('off',o);hr.classList.toggle('past',o)};addEventListener('scroll',f,{passive:true});f()}
