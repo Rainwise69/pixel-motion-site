@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção 3 · Construtora sólida — Prisma Remodelação e Construção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;900&family=Big+Shoulders:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ee3524;--black:#0e0e0e;--coal:#191919;--steel:#2a2a2a;--white:#f5f4f1;--grey:#9b9b96}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--white);background:var(--black);line-height:1.5;font-size:16px}
+h1,h2,h3,.d{font-family:"Big Shoulders",sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.st{font-family:"Big Shoulders Stencil",sans-serif;font-weight:900}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;font-family:"Big Shoulders";font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.06em;padding:16px 26px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:.2s}
+.btn:hover{background:#fff;color:var(--black)}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 2px #fff;clip-path:none}
+.btn.line:hover{background:#fff}
+.k{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px}
+.k::before{content:"";width:28px;height:2px;background:var(--red)}
+header{position:absolute;inset:0 0 auto 0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:92px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:52px;object-fit:cover;object-position:top}
+.brand b{font-family:"Big Shoulders Stencil";font-weight:900;font-size:30px;letter-spacing:.06em;line-height:1}
+.brand small{display:block;font-size:9px;letter-spacing:.2em;color:var(--grey)}
+nav{display:flex;gap:30px;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a{padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--red)}
+/* hero */
+.hero{position:relative;min-height:min(100vh,920px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{height:100%;filter:grayscale(1) contrast(1.15) brightness(.5)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.92) 0%,rgba(14,14,14,.45) 55%,rgba(14,14,14,.15)),linear-gradient(0deg,var(--black),transparent 35%)}
+.hero .bar{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--red)}
+.hero .wrap{position:relative;width:100%;padding-bottom:64px;padding-top:140px}
+.hero h1{font-size:clamp(64px,11.5vw,184px);margin:18px 0 8px}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:20px;max-width:520px;color:#d3d2cd;margin-bottom:30px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.rot{height:1em;line-height:1;overflow:hidden;display:block}
+.rot i{display:block;height:1em;font-style:normal;animation:rot 9s infinite}
+@keyframes rot{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-100%)}66%,94%{transform:translateY(-200%)}100%{transform:translateY(-300%)}}
+/* números */
+.nums{background:var(--red)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:30px 24px;border-left:1px solid rgba(255,255,255,.28)}
+.nums div:last-child{border-right:1px solid rgba(255,255,255,.28)}
+.nums b{display:block;font-family:"Big Shoulders Stencil";font-size:60px;line-height:1}
+.nums span{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+section{padding:110px 0}
+.h{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.h h2{font-size:clamp(44px,6vw,92px);margin-top:14px}
+.h p{max-width:400px;color:var(--grey)}
+/* serviços */
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--steel);border:2px solid var(--steel)}
+.svc{background:var(--coal);padding:28px 24px 26px;min-height:210px;display:flex;flex-direction:column;position:relative;transition:background .25s}
+.svc:hover{background:var(--red)}
+.svc small{font-family:"Big Shoulders Stencil";font-size:16px;color:var(--red);transition:color .25s}
+.svc:hover small{color:#fff}
+.svc h3{font-size:30px;margin-top:auto}
+.svc p{font-size:14px;color:var(--grey);margin-top:8px;transition:color .25s}
+.svc:hover p{color:#fff}
+.svc::after{content:"↗";position:absolute;top:22px;right:22px;font-size:20px;opacity:.4}
+/* setores */
+.light{background:var(--white);color:var(--black)}
+.light .h p{color:#55544f}
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sector{position:relative;aspect-ratio:3/4;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.sector img{position:absolute;inset:0;height:100%;filter:grayscale(1) brightness(.62);transition:filter .5s,transform .7s}
+.sector:hover img{filter:grayscale(0) brightness(.75);transform:scale(1.05)}
+.sector div{position:relative;padding:26px;border-left:8px solid var(--red);margin:0 0 26px}
+.sector h3{font-size:40px}
+.sector p{font-size:14px;margin-top:6px;max-width:260px}
+/* projetos */
+.projs{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:8px}
+.p{position:relative;overflow:hidden;display:block}
+.p:first-child{grid-row:1/3}
+.p img{height:100%;transition:transform .7s}
+.p:hover img{transform:scale(1.07)}
+.p span{position:absolute;left:0;bottom:0;background:var(--black);padding:10px 16px;font-family:"Big Shoulders";font-weight:800;font-size:20px;text-transform:uppercase}
+.p span i{font-style:normal;color:var(--red);margin-right:8px}
+/* recrutamento + contacto */
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>div{padding:80px 56px}
+.join{background:var(--coal);border-top:6px solid var(--red)}
+.split h2{font-size:clamp(40px,5vw,76px);margin:14px 0 16px}
+.split p{color:var(--grey);max-width:420px;margin-bottom:26px}
+.talk{background:var(--red)}
+.talk .k{color:#fff}.talk .k::before{background:#fff}
+.talk p{color:#fff}
+.talk .btn{background:var(--black)}
+.talk .btn:hover{background:#fff}
+.tel{font-family:"Big Shoulders Stencil";font-size:clamp(44px,5vw,72px);line-height:1;display:block;margin-bottom:22px}
+footer{padding:34px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.note{position:fixed;left:16px;bottom:16px;z-index:50;background:#fff;color:#000;font-size:12px;padding:8px 12px;border-radius:999px;opacity:.92}
+@media(max-width:900px){
+ nav{display:none}
+ .nums .wrap,.svcs{grid-template-columns:1fr 1fr}
+ .sectors,.split{grid-template-columns:1fr}
+ .projs{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .p{aspect-ratio:4/3}.p:first-child{grid-row:auto;grid-column:1/3}
+ .split>div{padding:56px 28px} section{padding:72px 0}
+}
+@media(max-width:560px){
+ .wrap{padding:0 20px}
+ header .wrap{height:76px}
+ header .btn{display:none}
+ .hero .bar{width:8px}
+ .hero p{font-size:17px}
+ .nums b{font-size:46px}
+ .nums div{padding:22px 16px}
+ .svcs{grid-template-columns:1fr}
+ .svc{min-height:0;padding:20px;display:grid;grid-template-columns:34px 1fr;align-items:baseline}
+ .svc h3{margin:0;font-size:26px}
+ .svc p{grid-column:2}
+ .sector{aspect-ratio:4/3}
+ .sector h3{font-size:34px}
+ .p span{font-size:15px;padding:8px 10px}
+ .h{margin-bottom:32px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo_prisma.png" alt=""><span><b>PRISMA</b><small>REMODELAÇÃO E CONSTRUÇÃO</small></span></a>
+  <nav><a href="#servicos">Serviços</a><a href="#setores">Setores</a><a href="#projetos">Projetos</a><a href="#recrutamento">Recrutamento</a><a href="#contacto">Contactos</a></nav>
+  <a class="btn" href="#contacto" style="font-size:15px;padding:12px 20px">Pedir orçamento</a>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="assets/prismaconstrucao-visao.jpeg" alt=""></div><div class="bar"></div>
+  <div class="wrap">
+    <span class="k">Aveiro · Coimbra · Figueira da Foz</span>
+    <h1>Prisma é<span class="rot st"><i>Rigor.</i><i>Compromisso.</i><i>Confiança.</i><i>Rigor.</i></span></h1>
+    <p>Construção, reabilitação e remodelação de moradias, edifícios e espaços comerciais, com equipa técnica própria e prazos cumpridos.</p>
+    <div class="cta"><a class="btn" href="#contacto">Pedir orçamento →</a><a class="btn line" href="#projetos">Ver projetos</a></div>
+  </div>
+</section>
+
+<div class="nums"><div class="wrap">
+  <div><b>8</b><span>Especialidades</span></div>
+  <div><b>3</b><span>Zonas de atuação</span></div>
+  <div><b>+10</b><span>Anos de experiência</span></div>
+  <div><b>48h</b><span>Resposta a orçamentos</span></div>
+</div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="h"><div><span class="k">O que fazemos</span><h2>Da estrutura<br>ao acabamento</h2></div><p>Uma só empresa para toda a obra: menos intermediários, um responsável e um prazo.</p></div>
+  <div class="svcs">
+    <a class="svc" href="#"><small>01</small><h3>Construção</h3><p>Moradias e edifícios de raiz.</p></a>
+    <a class="svc" href="#"><small>02</small><h3>Reabilitação</h3><p>Recuperação de edifícios antigos.</p></a>
+    <a class="svc" href="#"><small>03</small><h3>Sistema capoto</h3><p>Isolamento térmico exterior.</p></a>
+    <a class="svc" href="#"><small>04</small><h3>Coberturas</h3><p>Telhados, terraços e reparações.</p></a>
+    <a class="svc" href="#"><small>05</small><h3>Impermeabilização</h3><p>Fachadas, caves e terraços.</p></a>
+    <a class="svc" href="#"><small>06</small><h3>Pladur</h3><p>Tetos, divisórias e acústica.</p></a>
+    <a class="svc" href="#"><small>07</small><h3>Poliuretano</h3><p>Espuma projetada isolante.</p></a>
+    <a class="svc" href="#"><small>08</small><h3>Eletricidade e canalização</h3><p>Instalações técnicas completas.</p></a>
+  </div>
+</div></section>
+
+<section class="light" id="setores"><div class="wrap">
+  <div class="h"><div><span class="k">Para quem trabalhamos</span><h2>Três setores,<br>o mesmo rigor</h2></div><p>Cada tipo de cliente tem necessidades diferentes. Entre pelo seu.</p></div>
+  <div class="sectors">
+    <a class="sector" href="#"><img src="assets/reabilitacao-pt-depois-1.jpeg" alt=""><div><h3>Particulares</h3><p>Remodelar, reabilitar ou construir a sua casa.</p></div></a>
+    <a class="sector" href="#"><img src="assets/espaco-comercial-ch-depois-11.jpeg" alt=""><div><h3>Empresas</h3><p>Lojas, clínicas, escritórios e espaços comerciais.</p></div></a>
+    <a class="sector" href="#"><img src="assets/prismaconstrucao-empresa.jpeg" alt=""><div><h3>Condomínios</h3><p>Fachadas, coberturas e impermeabilização de prédios.</p></div></a>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <div class="h"><div><span class="k">Projetos</span><h2>Obra feita</h2></div><a class="btn line" href="#">Todos os projetos</a></div>
+  <div class="projs">
+    <a class="p" href="#"><img src="assets/construcao-df.jpeg" alt=""><span><i>01</i>Construção DF</span></a>
+    <a class="p" href="#"><img src="assets/reabilitacao-gb.jpg" alt=""><span><i>02</i>Reabilitação GB</span></a>
+    <a class="p" href="#"><img src="assets/remodelacao-mr.jpg" alt=""><span><i>03</i>Remodelação MR</span></a>
+    <a class="p" href="#"><img src="assets/clinica-veterinaria-rf.jpg" alt=""><span><i>04</i>Clínica RF</span></a>
+    <a class="p" href="#"><img src="assets/piscina-aa.jpeg" alt=""><span><i>05</i>Piscina AA</span></a>
+  </div>
+</div></section>
+
+<div class="split">
+  <div class="join" id="recrutamento"><span class="k">Recrutamento</span><h2>Estamos a recrutar</h2><p>Procuramos profissionais de construção civil para a nossa equipa: pedreiros, aplicadores de capoto e pladur, eletricistas e canalizadores.</p><a class="btn line" href="#">Ver vagas →</a></div>
+  <div class="talk" id="contacto"><span class="k">Fale connosco</span><h2>Tem uma obra?</h2><a class="tel" href="tel:+351918018080">918 018 080</a><p>Visita ao local e orçamento detalhado, sem compromisso.</p><a class="btn" href="#">Pedir orçamento →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>Prisma Remodelação e Construção · Edif. Aveiro Business Center, Rua da Igreja 79, 3810-744 Aveiro</span><span>geral@prismaconstrucoes.pt</span></div></footer>
+<a class="note" href="./">← Opção 3 · Construtora sólida · demonstração</a>
+</body>
+</html>

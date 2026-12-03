@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção 2 · Editorial premium — Prisma Remodelação e Construção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d8402a;--ink:#22201d;--paper:#f3efe8;--stone:#e6e0d5;--muted:#7a7268}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:15px}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:300;line-height:1.04;letter-spacing:-.02em}
+em{font-style:italic}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;object-fit:cover}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.link{display:inline-flex;gap:10px;align-items:center;font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:gap .2s,color .2s,border-color .2s}
+.link:hover{gap:16px;color:var(--red);border-color:var(--red)}
+header{position:absolute;top:0;left:0;right:0;z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+.brand{font-family:Fraunces,serif;font-size:24px;letter-spacing:.3em;display:flex;align-items:center;gap:12px}
+.brand i{width:10px;height:10px;background:var(--red);display:block;transform:rotate(45deg)}
+nav{display:flex;gap:36px;font-size:13px;letter-spacing:.06em}
+nav a:hover{color:var(--red)}
+/* hero */
+.hero{padding:150px 0 0}
+.hero h1{font-size:clamp(48px,8.2vw,132px);max-width:1100px}
+.hero h1 em{color:var(--red)}
+.hero .row{display:grid;grid-template-columns:1fr 2.2fr;gap:40px;margin-top:56px;align-items:end}
+.hero .row p{font-size:17px;max-width:340px;margin-bottom:22px}
+.hero .frame{height:min(62vh,560px);overflow:hidden}
+.hero .frame img{height:100%;transform:scale(1.04);animation:zoom 8s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.meta{display:flex;justify-content:space-between;border-top:1px solid var(--stone);margin-top:18px;padding:16px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* manifesto */
+section{padding:120px 0}
+.manifesto{display:grid;grid-template-columns:1fr 2.2fr;gap:40px}
+.manifesto h2{font-size:clamp(28px,3.4vw,50px);line-height:1.18}
+.manifesto h2 span{color:var(--muted)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;border-top:1px solid var(--stone);padding-top:28px}
+.values h3{font-size:24px;margin-bottom:8px}
+.values p{color:var(--muted);font-size:14px}
+/* obras */
+.works{background:var(--ink);color:var(--paper)}
+.works .label{color:#9a9186}
+.works .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:64px}
+.works h2{font-size:clamp(40px,6vw,88px)}
+.works .link{border-color:var(--paper)}
+.work{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center;margin-bottom:96px}
+.work:nth-of-type(even){grid-template-columns:1fr 1.4fr}
+.work:nth-of-type(even) .pic{order:2}
+.work .pic{overflow:hidden;aspect-ratio:3/2}
+.work .pic img{height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.work:hover .pic img{transform:scale(1.05)}
+.work .n{font-family:Fraunces,serif;font-size:14px;color:var(--red)}
+.work h3{font-size:clamp(30px,3.6vw,52px);margin:12px 0 16px}
+.work p{color:#b8b0a4;max-width:380px;margin-bottom:22px}
+.work dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:13px;margin-bottom:26px}
+.work dt{color:#9a9186}
+/* serviços */
+.list a{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:20px;padding:26px 0;border-top:1px solid var(--stone);transition:padding .3s,color .3s}
+.list a:last-child{border-bottom:1px solid var(--stone)}
+.list a:hover{padding-left:18px;color:var(--red)}
+.list small{font-size:12px;color:var(--muted)}
+.list h3{font-size:clamp(26px,3.2vw,46px)}
+.list span{font-size:13px;color:var(--muted)}
+.svc{display:grid;grid-template-columns:1fr 2.2fr;gap:40px}
+/* contacto */
+.contact{text-align:center;padding:140px 0}
+.contact h2{font-size:clamp(44px,7.4vw,116px)}
+.contact h2 em{color:var(--red)}
+.contact p{margin:24px auto 34px;max-width:440px;color:var(--muted);font-size:16px}
+.pill{display:inline-block;border:1px solid var(--ink);padding:18px 38px;border-radius:999px;font-weight:500;transition:.25s}
+.pill:hover{background:var(--ink);color:var(--paper)}
+footer{border-top:1px solid var(--stone);padding:32px 0;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.note{position:fixed;left:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;font-size:12px;padding:8px 12px;border-radius:999px;opacity:.9}
+@media(max-width:900px){
+ .wrap{padding:0 22px} nav{display:none}
+ .hero .row,.manifesto,.svc,.work,.work:nth-of-type(even){grid-template-columns:1fr}
+ .work:nth-of-type(even) .pic{order:0}
+ .values{grid-template-columns:1fr} section{padding:72px 0}
+ .list a{grid-template-columns:40px 1fr} .list span{display:none}
+}
+@media(max-width:560px){
+ .hero{padding-top:110px}
+ .hero .row{margin-top:32px}
+ .hero .frame{height:300px}
+ .meta span:nth-child(2){display:none}
+ .works .top{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:40px}
+ .work{gap:24px;margin-bottom:64px}
+ .contact{padding:90px 0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><i></i>PRISMA</a>
+  <nav><a href="#obras">Obras</a><a href="#servicos">Serviços</a><a href="#sobre">Atelier de obra</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Casas bem feitas, <em>por dentro</em> e por fora.</h1>
+  <div class="row">
+    <div><p>Remodelação, reabilitação e construção em Aveiro, Coimbra e Figueira da Foz, com o rigor de quem trata cada casa como única.</p><a class="link" href="#contacto">Falar sobre a sua obra →</a></div>
+    <div class="frame"><img src="assets/reabilitacao-gb.jpg" alt="Moradia reabilitada pela Prisma, iluminada ao anoitecer"></div>
+  </div>
+  <div class="meta"><span>Reabilitação GB</span><span>Moradia · Distrito de Aveiro</span><span>01 / 09</span></div>
+</div></section>
+
+<section id="sobre"><div class="wrap">
+  <div class="manifesto">
+    <span class="label">A nossa forma de trabalhar</span>
+    <h2>Uma obra mede-se pelos detalhes que ninguém vê. <span>O isolamento atrás da parede, a impermeabilização debaixo do pavimento, o prazo que se cumpre.</span></h2>
+  </div>
+  <div class="values">
+    <div><h3>Rigor</h3><p>Planeamento escrito, materiais escolhidos consigo e um responsável único do início ao fim.</p></div>
+    <div><h3>Compromisso</h3><p>Prazos e valores definidos antes de começar, e respeitados durante a obra.</p></div>
+    <div><h3>Qualidade</h3><p>Equipa técnica própria em isolamento, coberturas, pladur, eletricidade e canalização.</p></div>
+  </div>
+</div></section>
+
+<section class="works" id="obras"><div class="wrap">
+  <div class="top"><div><span class="label">Obras selecionadas</span><h2>Feito pela Prisma</h2></div><a class="link" href="#">Ver todas as obras →</a></div>
+  <article class="work">
+    <div class="pic"><img src="assets/construcao-df.jpeg" alt="Moradia térrea contemporânea"></div>
+    <div><span class="n">01</span><h3>Construção DF</h3><p>Moradia térrea de linhas contemporâneas, construída de raiz, com muros e arranjos exteriores.</p><dl><dt>Tipo</dt><dd>Construção de raiz</dd><dt>Zona</dt><dd>Aveiro</dd></dl><a class="link" href="#">Ver a obra →</a></div>
+  </article>
+  <article class="work">
+    <div class="pic"><img src="assets/remodelacao-mr.jpg" alt="Interior de apartamento remodelado"></div>
+    <div><span class="n">02</span><h3>Remodelação MR</h3><p>Apartamento renovado por completo: pavimento em madeira, tetos em pladur, carpintarias e iluminação.</p><dl><dt>Tipo</dt><dd>Remodelação interior</dd><dt>Zona</dt><dd>Aveiro</dd></dl><a class="link" href="#">Ver a obra →</a></div>
+  </article>
+  <article class="work" style="margin-bottom:0">
+    <div class="pic"><img src="assets/piscina-aa.jpeg" alt="Piscina e pavimento exterior"></div>
+    <div><span class="n">03</span><h3>Piscina AA</h3><p>Piscina e zona envolvente em pavimento cerâmico, integradas na moradia existente.</p><dl><dt>Tipo</dt><dd>Exteriores</dd><dt>Zona</dt><dd>Aveiro</dd></dl><a class="link" href="#">Ver a obra →</a></div>
+  </article>
+</div></section>
+
+<section id="servicos"><div class="wrap svc">
+  <span class="label">Serviços</span>
+  <div class="list">
+    <a href="#"><small>01</small><h3>Reabilitação</h3><span>Moradias e edifícios</span></a>
+    <a href="#"><small>02</small><h3>Construção</h3><span>Moradias de raiz</span></a>
+    <a href="#"><small>03</small><h3>Sistema capoto</h3><span>Isolamento exterior</span></a>
+    <a href="#"><small>04</small><h3>Coberturas</h3><span>Telhados e terraços</span></a>
+    <a href="#"><small>05</small><h3>Impermeabilização</h3><span>Fachadas e caves</span></a>
+    <a href="#"><small>06</small><h3>Pladur e poliuretano</h3><span>Interiores e isolamento</span></a>
+    <a href="#"><small>07</small><h3>Eletricidade e canalização</h3><span>Instalações técnicas</span></a>
+  </div>
+</div></section>
+
+<section class="contact" id="contacto" style="background:var(--stone)"><div class="wrap">
+  <span class="label">Vamos conversar</span>
+  <h2 style="margin-top:18px">Tem uma obra <em>em mente?</em></h2>
+  <p>Visitamos o local, ouvimos o que pretende e apresentamos uma proposta detalhada, sem compromisso.</p>
+  <a class="pill" href="#">Pedir orçamento</a>
+  <p style="margin-top:34px;font-size:13px;letter-spacing:.1em">918 018 080 &nbsp;·&nbsp; geral@prismaconstrucoes.pt</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>PRISMA REMODELAÇÃO E CONSTRUÇÃO · AVEIRO · COIMBRA · FIGUEIRA DA FOZ</span><span>RUA DA IGREJA 79, 3810-744 AVEIRO</span></div></footer>
+<a class="note" href="./">← Opção 2 · Editorial premium · demonstração</a>
+</body>
+</html>

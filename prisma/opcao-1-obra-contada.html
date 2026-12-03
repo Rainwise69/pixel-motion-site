@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opção 1 · Obra contada — Prisma Remodelação e Construção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e8361f;--ink:#1c1a18;--paper:#f6f2ec;--card:#fff;--muted:#6b645c;--line:#e2dbd0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:600;padding:14px 22px;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{background:#c92a15;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+/* topo */
+.top{background:var(--ink);color:#d9d2c7;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;padding-top:8px;padding-bottom:8px;gap:16px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:rgba(246,242,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;letter-spacing:.02em}
+.brand img{height:44px}
+nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav a:hover{color:var(--red)}
+.call{display:flex;align-items:center;gap:16px}
+.call strong{font-family:"Bricolage Grotesque";font-size:18px}
+/* hero */
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,72px);font-weight:800;margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:19px;color:var(--muted);max-width:520px}
+.cta{display:flex;gap:12px;margin:28px 0 22px;flex-wrap:wrap}
+.proof{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.proof b{color:var(--ink)}
+.stack{position:relative;height:460px}
+.stack img{position:absolute;object-fit:cover;border-radius:18px;box-shadow:0 18px 40px rgba(28,26,24,.18)}
+.stack img:nth-child(1){inset:0 18% 22% 0;width:82%;height:78%}
+.stack img:nth-child(2){right:0;bottom:0;width:52%;height:48%;border:6px solid var(--paper)}
+.stack .chip{position:absolute;left:18px;bottom:26%;transform:translateY(50%);background:#fff;border-radius:14px;padding:12px 16px;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.stack .chip b{display:block;font-family:"Bricolage Grotesque";font-size:17px}
+/* serviços */
+section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;max-width:640px;margin-top:8px}
+.head p{color:var(--muted);max-width:380px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(28,26,24,.1);border-color:var(--red)}
+.svc img{height:86px;width:auto;align-self:flex-start;margin:-6px 0 0 -14px}
+.svc h3{font-size:20px;font-weight:700}
+.svc p{font-size:14px;color:var(--muted)}
+.svc span{margin-top:auto;padding-top:10px;font-weight:600;font-size:14px;color:var(--red)}
+/* obra contada */
+.story{background:var(--ink);color:#f3ede4}
+.story .head p{color:#b9b0a3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{counter-increment:s;border-top:2px solid #3a3632;padding-top:18px;position:relative}
+.step::before{content:"0" counter(s);font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;color:var(--red)}
+.step::after{content:"";position:absolute;top:-2px;left:0;width:36px;height:2px;background:var(--red)}
+.step h3{font-size:21px;margin:8px 0 6px}
+.step p{font-size:14px;color:#b9b0a3}
+.case{margin-top:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:#26231f;border-radius:22px;overflow:hidden}
+.case img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.case div{padding:36px}
+.case h3{font-size:30px;margin:10px 0 12px}
+.case ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px;font-size:14px;color:#cfc6b9}
+.case li{display:flex;justify-content:space-between;border-bottom:1px dashed #45403a;padding-bottom:8px}
+.case li b{color:#fff;font-weight:600}
+/* projetos */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#ddd}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.proj:hover img{transform:scale(1.06)}
+.proj div{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.proj small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.proj h3{font-size:20px;margin-top:2px}
+/* zonas + opiniões */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px}
+.panel h2{font-size:32px;font-weight:800;margin:8px 0 18px}
+.zones{display:grid;gap:10px}
+.zones a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;font-weight:600;transition:.15s}
+.zones a:hover{background:var(--ink);color:#fff}
+.zones small{font-weight:400;color:var(--muted)}
+.quote{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin-bottom:18px}
+.quote p{font-size:16px}
+.quote small{color:var(--muted)}
+.stars{color:var(--red);letter-spacing:2px}
+/* orçamento */
+.quoteform{background:var(--red);color:#fff;border-radius:26px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.quoteform h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+.quoteform p{margin-top:14px;opacity:.92;max-width:420px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form input,form select,form textarea{font:inherit;padding:14px 16px;border-radius:12px;border:0;width:100%}
+form textarea,form button,form .full{grid-column:1/-1}
+form button{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:16px;cursor:pointer}
+footer{padding:36px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.note{position:fixed;left:16px;bottom:16px;z-index:50;background:var(--ink);color:#fff;font-size:12px;padding:8px 12px;border-radius:999px;opacity:.9}
+@media(max-width:900px){
+ nav,.call strong{display:none}
+ .hero .wrap,.case,.two,.quoteform{grid-template-columns:1fr}
+ .services,.steps{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+ .stack{height:340px}
+ .quoteform{padding:28px}
+}
+@media(max-width:560px){
+ .top .wrap span:last-child{display:none}
+ .hero{padding-top:40px}
+ .services{grid-template-columns:1fr;gap:10px}
+ .svc{display:grid;grid-template-columns:64px 1fr;column-gap:12px;padding:16px;align-items:center}
+ .svc img{grid-row:1/4;height:64px;margin:0}
+ .svc span{padding-top:2px}
+ .steps{grid-template-columns:1fr}
+ .zones a{flex-direction:column;align-items:flex-start;gap:2px}
+ .panel{padding:24px}
+ .case div{padding:24px}
+ form{grid-template-columns:1fr}
+ section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Aveiro · Coimbra · Figueira da Foz</span><span>Seg–Sex 8h30–18h30 · geral@prismaconstrucoes.pt</span></div></div>
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="assets/prisma-remodelacao-e-construcao.png" alt="Prisma Remodelação e Construção"></a>
+  <nav><a href="#servicos">Serviços</a><a href="#como">Como trabalhamos</a><a href="#obras">Obras</a><a href="#zonas">Zonas</a><a href="#orcamento">Contactos</a></nav>
+  <div class="call"><strong>918 018 080</strong><a class="btn" href="#orcamento">Orçamento grátis</a></div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Remodelação e construção em Aveiro</span>
+    <h1>A sua obra, <em>do orçamento à chave</em>, com uma só equipa.</h1>
+    <p>Remodelamos, reabilitamos e construímos moradias, apartamentos e espaços comerciais em Aveiro, Coimbra e Figueira da Foz. Prazos escritos e acompanhamento em cada fase.</p>
+    <div class="cta"><a class="btn" href="#orcamento">Pedir orçamento grátis →</a><a class="btn ghost" href="#obras">Ver obras feitas</a></div>
+    <div class="proof"><span><b>8</b> especialidades</span><span><b>3</b> zonas de atuação</span><span><b>Resposta</b> em 48 horas</span></div>
+  </div>
+  <div class="stack">
+    <img src="assets/construcao-df.jpeg" alt="Moradia construída pela Prisma">
+    <img src="assets/remodelacao-mr.jpg" alt="Interior remodelado pela Prisma">
+    <div class="chip"><b>Construção DF</b>Moradia térrea · Aveiro</div>
+  </div>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+  <div class="head"><div><span class="tag">O que fazemos</span><h2>Tudo o que a sua casa precisa, numa só empresa</h2></div><p>Cada serviço tem a sua página, com obras reais, materiais usados e perguntas frequentes.</p></div>
+  <div class="services">
+    <a class="svc" href="#"><img src="assets/servicos_reabilitacao_prisma-construcoes.png" alt=""><h3>Reabilitação</h3><p>Recuperação total de moradias e edifícios antigos.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_capoto_prisma-construcoes.png" alt=""><h3>Sistema capoto</h3><p>Isolamento térmico pelo exterior, com menos humidade e menos gasto.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_coberturas_prisma-construcoes.png" alt=""><h3>Coberturas</h3><p>Telhados novos, reparações e substituição de fibrocimento.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_impermeabilizacao_prisma-construcoes.png" alt=""><h3>Impermeabilização</h3><p>Terraços, fachadas e caves sem infiltrações.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_pladur_prisma-construcoes.png" alt=""><h3>Pladur</h3><p>Tetos falsos, divisórias e isolamento acústico.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_poliuretano_prisma-construcoes.png" alt=""><h3>Poliuretano</h3><p>Espuma projetada para isolar coberturas e paredes.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_canalizacao-e-eletricidade_prisma-construcoes.png" alt=""><h3>Eletricidade e canalização</h3><p>Instalações novas e renovação de redes antigas.</p><span>Saber mais →</span></a>
+    <a class="svc" href="#"><img src="assets/servicos_construcao_prisma-construcoes.png" alt=""><h3>Construção</h3><p>Moradias de raiz, do terreno à entrega.</p><span>Saber mais →</span></a>
+  </div>
+</div></section>
+
+<section class="story" id="como"><div class="wrap">
+  <div class="head"><div><span class="tag">Como trabalhamos</span><h2>Mostramos a obra toda, não só o fim</h2></div><p>Sabe sempre em que fase está a sua obra e o que vem a seguir.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Visita e orçamento</h3><p>Vamos ao local, ouvimos o que precisa e enviamos um orçamento detalhado, sem compromisso.</p></div>
+    <div class="step"><h3>Plano e prazos</h3><p>Definimos materiais, equipa e calendário por escrito antes de começar.</p></div>
+    <div class="step"><h3>Obra acompanhada</h3><p>Um responsável único e fotografias do avanço todas as semanas.</p></div>
+    <div class="step"><h3>Entrega e garantia</h3><p>Vistoria final consigo, limpeza da obra e garantia dos trabalhos.</p></div>
+  </div>
+  <div class="case">
+    <img src="assets/reabilitacao-pt-depois-1.jpeg" alt="Reabilitação de moradia">
+    <div>
+      <span class="tag">Obra em destaque</span>
+      <h3>Reabilitação de moradia em dois pisos</h3>
+      <p style="color:#cfc6b9">Fachada com capoto, cobertura nova, muro e portões. Veja a obra contada fase a fase, com fotografias do antes, do durante e do depois.</p>
+      <ul><li>Serviços <b>Capoto · Cobertura · Pintura</b></li><li>Zona <b>Distrito de Aveiro</b></li><li>Tipo <b>Moradia</b></li></ul>
+      <a class="btn" href="#">Ver a obra completa →</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="obras"><div class="wrap">
+  <div class="head"><div><span class="tag">Obras feitas</span><h2>Trabalho que pode ir ver</h2></div><a class="btn ghost" href="#">Todas as obras</a></div>
+  <div class="grid">
+    <a class="proj" href="#"><img src="assets/reabilitacao-gb.jpg" alt=""><div><small>Reabilitação</small><h3>Moradia GB</h3></div></a>
+    <a class="proj" href="#"><img src="assets/piscina-aa.jpeg" alt=""><div><small>Exteriores</small><h3>Piscina AA</h3></div></a>
+    <a class="proj" href="#"><img src="assets/espaco-comercial-ch-depois-11.jpeg" alt=""><div><small>Espaço comercial</small><h3>Loja CH</h3></div></a>
+    <a class="proj" href="#"><img src="assets/reabilitacao-rz.jpeg" alt=""><div><small>Reabilitação</small><h3>Moradia RZ</h3></div></a>
+    <a class="proj" href="#"><img src="assets/clinica-veterinaria-rf.jpg" alt=""><div><small>Espaço comercial</small><h3>Clínica veterinária RF</h3></div></a>
+    <a class="proj" href="#"><img src="assets/cobertura-do.jpeg" alt=""><div><small>Coberturas</small><h3>Cobertura DO</h3></div></a>
+  </div>
+</div></section>
+
+<section id="zonas" style="padding-top:0"><div class="wrap two">
+  <div class="panel">
+    <span class="tag">Onde trabalhamos</span><h2>Perto de si</h2>
+    <div class="zones">
+      <a href="#">Remodelações em Aveiro <small>Ílhavo, Gafanha, Oliveira do Bairro →</small></a>
+      <a href="#">Remodelações em Coimbra <small>Cantanhede, Mealhada →</small></a>
+      <a href="#">Remodelações na Figueira da Foz <small>Mira, Montemor-o-Velho →</small></a>
+    </div>
+  </div>
+  <div class="panel">
+    <span class="tag">Quem já fez obra connosco</span><h2>Opiniões de clientes</h2>
+    <div class="quote"><div class="stars">★★★★★</div><p>Construção de moradia com sugestões úteis ao longo da obra, tudo limpo e prazos cumpridos.</p><small>Sílvia · Habitissimo</small></div>
+    <div class="quote"><div class="stars">★★★★★</div><p>Orçamento atendido rapidamente e uma equipa sempre prestável. Ficámos satisfeitos com o serviço.</p><small>Regina Z. · Habitissimo</small></div>
+  </div>
+</div></section>
+
+<section id="orcamento" style="padding-top:0"><div class="wrap">
+  <div class="quoteform">
+    <div><h2>Conte-nos a sua obra.</h2><p>Respondemos em 48 horas e marcamos a visita ao local. O orçamento é gratuito e sem compromisso.</p><p style="margin-top:22px;font-family:'Bricolage Grotesque';font-size:28px;font-weight:800">918 018 080</p></div>
+    <form onsubmit="return false">
+      <input placeholder="Nome" aria-label="Nome"><input placeholder="Telefone" aria-label="Telefone">
+      <select aria-label="Tipo de obra"><option>Tipo de obra</option><option>Remodelação</option><option>Reabilitação</option><option>Capoto / isolamento</option><option>Cobertura</option><option>Construção de raiz</option></select>
+      <select aria-label="Zona"><option>Zona</option><option>Aveiro</option><option>Coimbra</option><option>Figueira da Foz</option></select>
+      <textarea rows="3" placeholder="Descreva o que precisa" aria-label="Mensagem"></textarea>
+      <button>Pedir orçamento grátis</button>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Prisma Remodelação e Construção · Edif. Aveiro Business Center, Rua da Igreja 79, 3810-744 Aveiro</span><span>Privacidade · Cookies · Livro de Reclamações</span></div></footer>
+<a class="note" href="./">← Opção 1 · Obra contada · demonstração</a>
+</body>
+</html>
