@@ -66,7 +66,7 @@
 if(/^#(como|precos)$/.test(location.hash))location.replace('funcionario-digital.html'+location.hash);</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" as="image" href="assets/inicio/reel-wide-v2.webp" media="(min-width:760px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/inicio/reel-tall-v2.webp" media="(max-width:759px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/inicio/reel-tall-v3.webp" media="(max-width:759px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -322,7 +322,7 @@ footer .wrap{container-type:inline-size}
 .f-big i:first-child{width:.34em;height:.34em;background:#D9794F}
 .f-big i:nth-child(2){width:.62em;height:.62em;margin-right:.14em;background:linear-gradient(135deg,#FF7A2F,#F5232E 45%,#C02A8F)}
 
-@media(max-aspect-ratio:4/5){.frame,.end{background-image:url(assets/inicio/reel-tall-v2.webp)}}
+@media(max-aspect-ratio:4/5){.frame,.end{background-image:url(assets/inicio/reel-tall-v3.webp)}}
 
 /* entrada ao descer */
 .js .rv{opacity:0;translate:0 26px;transition:opacity .6s var(--d,0s),translate .6s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
@@ -346,7 +346,7 @@ footer .wrap{container-type:inline-size}
   .logo{padding:7px 13px 7px 9px;font-size:calc(15px*var(--tz,1))}
   .talk{padding:11px 15px;font-size:calc(14px*var(--tz,1))}
   .hero{display:flex;flex-direction:column;min-height:500px;padding:8px 8px 16px}
-  .frame{flex:1 1 0;height:auto;min-height:0;border-radius:24px;background-image:url(assets/inicio/reel-tall-v2.webp)}
+  .frame{flex:1 1 0;height:auto;min-height:0;border-radius:24px;background-image:url(assets/inicio/reel-tall-v3.webp)}
   .hero-copy{position:relative;left:auto;bottom:auto;margin:calc(var(--fs) * -2.25) 8px 0}
   .kick{margin-bottom:9px;padding:7px 9px;font-size:calc(min(9.5px,2.45vw)*var(--tz,1));letter-spacing:.08em}
   h1{font-size:var(--fs)}
@@ -364,7 +364,7 @@ footer .wrap{container-type:inline-size}
   .ex-r .bot{width:78%;margin:-9% 0 2%}
   .chat{width:100%}
   .bb{font-size:14.5px}
-  .end{border-radius:26px;background-image:url(assets/inicio/reel-tall-v2.webp)}
+  .end{border-radius:26px;background-image:url(assets/inicio/reel-tall-v3.webp)}
   .end h2{font-size:calc(min(7.6vw,34px)*var(--tz,1))}
   .nums,.card,.ex{border-radius:26px}
   .f-g{grid-template-columns:1fr}
@@ -385,7 +385,7 @@ footer .wrap{container-type:inline-size}
 .pm-consent .btn{font:700 15px/1 'Schibsted Grotesk',sans-serif;border:1.5px solid #FF7A2F;border-radius:999px}
 .f-b .pm-privacy-settings{color:inherit}
 html.cns .hero-copy{bottom:calc(var(--cb,0px) + 12px)}
-@media(max-width:759px){.hero{display:block;padding:8px}.frame{height:100%}.hero-copy{position:absolute;left:16px;right:16px;bottom:24px;margin:0}html.cns .hero-copy{bottom:calc(var(--cb,0px) + 10px)}}
+@media(max-width:759px){:root{--fs:calc(min(10.8vw,7.8svh)*var(--tz,1))}.hero{height:auto;min-height:0}.frame{flex:none;height:auto;aspect-ratio:8/9;max-height:calc(100svh - 272px);min-height:240px;background-size:contain;background-repeat:no-repeat}.frame video{object-fit:contain}.now{top:auto;bottom:8px;left:8px;right:8px}.hero-copy{margin-top:12px}html.cns .hero-copy{bottom:auto}}
 </style>
 </head>
 <body>
@@ -701,10 +701,10 @@ m();if(window.ResizeObserver)new ResizeObserver(m).observe(p);addEventListener("
   const P='projetos/';
   const CUES={
     wide:[[0,'Fórum Romano · Ansião',P+'forum-romano-ansiao.html'],[6.01,'Prédio Icónico · Coimbra',P+'predio-iconico.html'],[11.26,'FICA · Alvaiázere',P+'fica-alvaiazere.html'],[16.06,'Bodo das Castanhas · Vermoil',P+'bodo-castanhas-vermoil.html'],[19.02,'Drone · Automóvel · Produto','#trabalhos']],
-    tall:[[0,'Fórum Romano · Ansião',P+'forum-romano-ansiao.html'],[5.84,'Prédio Icónico · Coimbra',P+'predio-iconico.html'],[11.09,'FICA · Alvaiázere',P+'fica-alvaiazere.html'],[13.72,'Bodo das Castanhas · Vermoil',P+'bodo-castanhas-vermoil.html'],[18.18,'Drone · Automóvel · Produto','#trabalhos']]
+    tall:[[0,'Fórum Romano · Ansião',P+'forum-romano-ansiao.html'],[3.04,'Prédio Icónico · Coimbra',P+'predio-iconico.html'],[8.3,'FICA · Alvaiázere',P+'fica-alvaiazere.html'],[11.43,'Bodo das Castanhas · Vermoil',P+'bodo-castanhas-vermoil.html'],[15.89,'Drone · Automóvel · Produto','#trabalhos']]
   };
   let kind='', stopped=calm, seen=true;
-  const file=()=>'assets/inicio/reel-'+kind+'-v2';
+  const file=()=>'assets/inicio/reel-'+kind+(kind==='tall'?'-v3':'-v2');
   const sync=()=>{ if(!stopped&&seen) reel.play().catch(()=>{}); else reel.pause(); };
   const pick=()=>{
     const k=tall.matches?'tall':'wide'; if(k===kind) return; kind=k;
