@@ -13,7 +13,7 @@
   /* Menu móvel: estado semântico, Escape e ciclo de foco. */
   const navToggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.site-nav');
-  const mobileNav = window.matchMedia('(max-width: 760px)');
+  const mobileNav = window.matchMedia('(max-width: 1000px)');
   let menuOpen = false;
 
   function setMenu(open, restoreFocus = false) {
@@ -33,6 +33,9 @@
     nav.id = nav.id || 'site-navigation';
     navToggle.setAttribute('aria-controls', nav.id);
     navToggle.addEventListener('click', () => setMenu(!menuOpen, menuOpen));
+    document.addEventListener('click', (event) => {
+      if (menuOpen && !nav.contains(event.target) && !navToggle.contains(event.target)) setMenu(false);
+    });
     nav.addEventListener('click', (event) => {
       const link = event.target.closest('a[href]');
       if (!link) return;
@@ -54,15 +57,12 @@
         setMenu(false, true);
       } else if (event.key === 'Tab') {
         const controls = [navToggle, ...nav.querySelectorAll('a[href], button:not([disabled])')];
-        const first = controls[0];
-        const last = controls[controls.length - 1];
-        if (event.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) {
-          event.preventDefault();
-          first.focus();
-        }
+        event.preventDefault();
+        const active = controls.indexOf(document.activeElement);
+        const next = event.shiftKey
+          ? (active <= 0 ? controls.length - 1 : active - 1)
+          : (active + 1) % controls.length;
+        controls[next].focus();
       }
     });
     mobileNav.addEventListener('change', () => {
@@ -103,6 +103,8 @@
       event.preventDefault();
       if (submitting || submitted || form.querySelector('[name="_honey"]')?.value) return;
       if (!form.reportValidity()) return;
+      const service = form.querySelector('#f-solucao')?.selectedOptions?.[0]?.dataset?.service
+        || (location.pathname.endsWith('/autarquias.html') ? 'autarquias' : 'geral');
       submitting = true;
       if (button) button.disabled = true;
       form.setAttribute('aria-busy', 'true');
@@ -135,7 +137,10 @@
         } else {
           status.textContent = 'Mensagem enviada. Respondemos em 24h úteis. Obrigado!';
         }
-        window.pmTrackEvent?.('generate_lead', { contact_method: 'formulario', form_page: location.pathname });
+        // A confirmação ao cliente é independente da disponibilidade da medição.
+        try {
+          window.pmTrackEvent?.('generate_lead', { contact_method: 'formulario', service, position: 'formulario', form_page: location.pathname });
+        } catch { /* O FormSubmit já confirmou a receção. */ }
       } catch {
         status.textContent = 'Não conseguimos confirmar o envio. Para evitar repetir o pedido, contacte-nos por email ou WhatsApp. Os seus dados continuam aqui.';
         status.classList.add('is-error');

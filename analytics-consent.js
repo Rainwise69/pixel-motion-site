@@ -13,6 +13,7 @@
   let analyticsLoaded = false;
   let metaLoaded = false;
   let currentConsent = getConsent();
+  let restoreFocus = null;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag() {
@@ -80,7 +81,7 @@
     window.fbq('consent', 'grant');
     if (metaLoaded) return;
     metaLoaded = true;
-    // Sem recolha automática: só enviamos a visita e os cliques de contacto.
+    // Eventos definidos pelo site, sem recolha automática dos dados dos formulários.
     window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
     window.fbq('init', META_PIXEL_ID);
     window.fbq('track', 'PageView');
@@ -100,9 +101,13 @@
     if (currentConsent !== 'granted') return;
     loadAnalytics();
     window.gtag('event', name, {
-      page_path: `${location.pathname}${location.search}`,
+      page_path: location.pathname,
       ...parameters,
     });
+    if (!META_PIXEL_ID) return;
+    if (name === 'demo_click') window.fbq('trackCustom', 'DemoClick', parameters);
+    if (name === 'contact_click') window.fbq('track', 'Contact', parameters);
+    if (name === 'generate_lead') window.fbq('track', 'Lead', parameters);
   };
 
   function setConsent(value) {
@@ -115,9 +120,12 @@
       if (window.fbq) window.fbq('consent', 'revoke');
     }
     document.querySelector('.pm-consent')?.remove();
+    restoreFocus?.focus({ preventScroll: true });
+    restoreFocus = null;
   }
 
-  function showConsent() {
+  function showConsent(event) {
+    restoreFocus = event?.currentTarget || null;
     document.querySelector('.pm-consent')?.remove();
     const banner = document.createElement('section');
     banner.className = 'pm-consent';
@@ -125,14 +133,14 @@
     banner.setAttribute('aria-label', 'Preferências de privacidade');
     banner.innerHTML = `
       <div class="pm-consent-copy">
-        <strong>Podemos medir o que funciona?</strong>
-        <p>Com a sua autorização, usamos o Google Analytics e a medição da Meta (Facebook e Instagram) para perceber visitas, pedidos de contacto e quais dos nossos anúncios resultam. <a href="${privacyUrl}">Política de privacidade</a></p>
+        <p>Podemos usar o Google Analytics e a Meta para medir visitas, contactos e resultados dos anúncios? <a href="${privacyUrl}">Privacidade</a></p>
       </div>
       <div class="pm-consent-actions">
         <button type="button" class="pm-consent-reject">Recusar</button>
         <button type="button" class="btn btn-primary pm-consent-accept">Aceitar medição</button>
       </div>`;
     document.body.appendChild(banner);
+    if (restoreFocus) banner.querySelector('.pm-consent-reject').focus({ preventScroll: true });
     banner.querySelector('.pm-consent-reject').addEventListener('click', () => setConsent('denied'));
     banner.querySelector('.pm-consent-accept').addEventListener('click', () => setConsent('granted'));
   }
@@ -149,6 +157,7 @@
   }
 
   function trackContactClicks(event) {
+    if (currentConsent !== 'granted' || /\/(?:privacidade|eliminar-dados)\.html$/.test(location.pathname)) return;
     const link = event.target.closest('a[href]');
     if (!link) return;
     const href = link.getAttribute('href') || '';
@@ -158,14 +167,14 @@
     else if (href.startsWith('tel:')) contactMethod = 'telefone';
     if (!contactMethod) return;
 
-    window.pmTrackEvent('contact_click', {
-      contact_method: contactMethod,
-      link_text: (link.textContent || '').trim().slice(0, 100),
-    });
-    if (META_PIXEL_ID && currentConsent === 'granted') {
-      loadMeta();
-      window.fbq('track', 'Contact', { contact_method: contactMethod });
-    }
+    // Só identificadores editoriais. Não enviar o texto, o endereço do botão ou a mensagem.
+    const { intent, service, position, project } = link.dataset || {};
+    const details = { contact_method: contactMethod };
+    if (service) details.service = service;
+    if (project) details.project = project;
+    if (position) details.position = position;
+    if (intent) details.intent = intent;
+    window.pmTrackEvent(intent === 'demo' ? 'demo_click' : 'contact_click', details);
   }
 
   if (currentConsent === 'granted') loadMeasurement();

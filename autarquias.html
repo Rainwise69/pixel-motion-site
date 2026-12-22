@@ -62,19 +62,22 @@
   }
   </script>
   <noscript><link rel="stylesheet" href="no-script.css?v=20261007-1"></noscript>
+  <link rel="stylesheet" href="navegacao.css?v=20261222-1">
+  <link rel="stylesheet" href="preferencias.css?v=20261222-1">
 </head>
 <body class="has-dark-hero">
 <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
 
-<header class="site-header">
-  <a href="index.html" class="logo"><span class="grad-text">PIXEL</span>&nbsp;MOTION</a>
-  <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
-  <nav class="site-nav">
-    <a href="index.html#servicos">O que fazemos</a>
-    <a href="index.html#trabalhos">Trabalhos</a>
-    <a href="autarquias.html" aria-current="page">Para Autarquias</a>
-    <a href="empresas.html">Para Empresas</a>
-    <a href="#proposta" class="btn btn-primary">Pedir proposta</a>
+<header class="site-header pm-global">
+  <a class="pm-marca" href="index.html" aria-label="Pixel Motion, página inicial"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>PIXEL MOTION</span></a>
+  <a href="#proposta" class="btn btn-primary">Pedir proposta</a>
+  <button type="button" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><i aria-hidden="true">Menu</i><b aria-hidden="true"></b></button>
+  <nav class="site-nav" id="site-navigation" aria-label="Menu principal">
+    <a href="index.html#servicos">Serviços</a>
+    <a href="index.html#trabalhos">Portefólio</a>
+    <a href="empresas.html">Empresas</a>
+    <a href="autarquias.html" aria-current="page">Autarquias</a>
+    <a href="funcionario-digital.html">IA no WhatsApp</a>
   </nav>
 </header>
 <main id="main-content" tabindex="-1">
@@ -239,8 +242,8 @@
       <p class="section-lead">Indique a entidade, o objetivo e as datas previstas. Confirmamos as necessidades e preparamos uma proposta para avaliação dos serviços.</p>
       <div class="contact-aside">
         <p>
-          <a href="mailto:geral@pixelmotion.pt">geral@pixelmotion.pt</a><br>
-          <a href="tel:+351937555554">Ligar: 937 555 554</a>
+          <a href="mailto:geral@pixelmotion.pt" data-service="autarquias" data-position="proposta" data-intent="contacto">geral@pixelmotion.pt</a><br>
+          <a href="tel:+351937555554" data-service="autarquias" data-position="proposta" data-intent="contacto">Ligar: 937 555 554</a>
         </p>
       </div>
     </div>
@@ -285,14 +288,14 @@
 </main>
 <footer class="site-footer">
   <div>
-    <p class="logo"><span class="grad-text">PIXEL</span>&nbsp;MOTION</p>
+    <a class="pm-marca" href="index.html" aria-label="Pixel Motion, página inicial"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>PIXEL MOTION</span></a>
     <p style="margin-top:.8rem; max-width:28em">Produtora de vídeo &amp; comunicação. Vídeo, redes sociais e estratégia — com o vídeo no centro.</p>
   </div>
   <div>
     <h4>Contactos</h4>
     <ul>
-      <li><a href="mailto:geral@pixelmotion.pt">geral@pixelmotion.pt</a></li>
-      <li><a href="tel:+351937555554">Ligar: 937 555 554</a></li>
+      <li><a href="mailto:geral@pixelmotion.pt" data-service="autarquias" data-position="rodape" data-intent="contacto">geral@pixelmotion.pt</a></li>
+      <li><a href="tel:+351937555554" data-service="autarquias" data-position="rodape" data-intent="contacto">Ligar: 937 555 554</a></li>
       <li><a href="https://instagram.com/pixel_motion_video" target="_blank" rel="noopener">@pixel_motion_video</a></li>
     </ul>
   </div>
@@ -312,8 +315,8 @@
 </footer>
 
 
-<script src="analytics-consent.js?v=20261125-1"></script>
-<script src="scroll-cinematic.js?v=20261112-1"></script>
+<script src="analytics-consent.js?v=20261222-1"></script>
+<script src="scroll-cinematic.js?v=20261222-1"></script>
 <script src="hero-motion.js?v=20261112-1"></script>
 </body>
 </html>

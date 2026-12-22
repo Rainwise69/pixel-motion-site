@@ -90,7 +90,7 @@ function setupAnalytics({ pixel = '', old = null } = {}) {
     localStorage: { getItem: key => key === 'pm_analytics_consent' ? store.pm_analytics_consent : stored, setItem: (_k, value) => stored = value },
   });
   listeners.DOMContentLoaded();
-  return { window, head, body, saved: () => stored, reject: () => reject.listeners.click(), accept: () => accept.listeners.click(), click: href => listeners.click({ target: { closest: () => ({ getAttribute: () => href, textContent: 'Contactar' }) } }) };
+  return { window, head, body, saved: () => stored, reject: () => reject.listeners.click(), accept: () => accept.listeners.click(), click: (href, dataset) => listeners.click({ target: { closest: () => ({ getAttribute: () => href, dataset, textContent: 'Contactar' }) } }) };
 }
 test('Contact clicks need consent and use contact_click, never generate_lead', () => {
   const app = setupAnalytics(); app.click('https://wa.me/351913667443');
@@ -100,6 +100,30 @@ test('Contact clicks need consent and use contact_click, never generate_lead', (
   const events = app.window.dataLayer.filter(args => args[0] === 'event');
   assert.equal(events.length, 3); assert.ok(events.every(args => args[1] === 'contact_click'));
   assert.equal(app.head.children.length, 1);
+});
+test('Demo, quote click and confirmed form stay separate with editorial labels only', () => {
+  const app = setupAnalytics({ pixel: '123' });
+  const href = 'https://wa.me/351913667443?text=mensagem-privada';
+  const demo = { intent: 'demo', service: 'ia', position: 'demo_movel', other: 'dado-privado' };
+  const quote = { intent: 'orcamento', service: 'video', project: 'predio-iconico', position: 'servicos' };
+  app.click(href, demo);
+  app.accept();
+  app.click(href, demo);
+  app.click(href, quote);
+  app.window.pmTrackEvent('generate_lead', { contact_method: 'formulario', service: 'sites' });
+  app.reject();
+  app.click(href, demo);
+  const events = Array.from(app.window.dataLayer).filter(args => args[0] === 'event');
+  assert.deepEqual(events.map(args => args[1]), ['demo_click', 'contact_click', 'generate_lead']);
+  assert.deepEqual({ ...events[0][2] }, {
+    page_path: '/', contact_method: 'whatsapp', intent: 'demo', service: 'ia', position: 'demo_movel'
+  });
+  assert.deepEqual({ ...events[1][2] }, { page_path: '/', contact_method: 'whatsapp', ...quote });
+  const meta = Array.from(app.window.fbq.queue).filter(args => args[0].startsWith('track'));
+  assert.deepEqual(meta.map(args => [args[0], args[1]]), [
+    ['track', 'PageView'], ['trackCustom', 'DemoClick'], ['track', 'Contact'], ['track', 'Lead']
+  ]);
+  assert.doesNotMatch(JSON.stringify([events, meta]), /mensagem-privada|dado-privado|913667443|Contactar/);
 });
 test('Revoke and reaccept applies consent again without injecting a second GA script', () => {
   const app = setupAnalytics(); app.accept(); app.reject(); app.click('tel:+351913667443');
