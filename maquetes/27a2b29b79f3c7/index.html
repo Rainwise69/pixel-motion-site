@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Maquete para apreciação · Pixel Motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5f1f8;background:#08263b;font:16px/1.5 system-ui,sans-serif}
+main{width:min(510px,85vw);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}h1{font-size:clamp(22px,6vw,32px);letter-spacing:-.03em}strong{font-size:13px;letter-spacing:.1em;color:#50d8e6}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+</style></head>
+<body><main><strong>PIXEL MOTION</strong><h1>Pré-visualização do site</h1><p role="status">Abra a ligação completa que recebeu da Pixel Motion.</p><noscript>Ative o JavaScript para ver a maquete.</noscript></main>
+<script>
+(async function(){
+const token=location.hash.slice(1);
+if(!/^[A-Za-z0-9_-]{43}$/.test(token))return;
+const status=document.querySelector('p');
+status.textContent='A abrir a maquete…';
+try{
+ const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='), c=>c.charCodeAt(0));
+ const k=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+ const r=await fetch('./pagina.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error();
+ const blob=new Uint8Array(await r.arrayBuffer());
+ const src=await crypto.subtle.decrypt({name:'AES-GCM',iv:blob.subarray(0,12)},k,blob.subarray(12));
+ const frame=document.createElement('iframe');
+ frame.title='Maquete da página inicial';
+ frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+ frame.referrerPolicy='no-referrer';
+ frame.src=URL.createObjectURL(new Blob([src],{type:'text/html;charset=utf-8'}));
+ document.body.replaceChildren(frame);
+}catch{status.textContent='Não foi possível abrir a maquete. Verifique a sua ligação à internet e volte a abrir a ligação completa que recebeu.'}
+})();
+</script></body></html>
