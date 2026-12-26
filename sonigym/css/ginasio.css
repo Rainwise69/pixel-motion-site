@@ -1,0 +1,80 @@
+.club {--accent:#ff982e;--nav:92px;background:white}
+.club .site-header {background:#fff}
+.club .nav-cta {background:var(--ink);color:white}
+.club main {padding-top:var(--nav)}
+.club-intro {position:relative;isolation:isolate;color:white;background:repeating-linear-gradient(120deg,transparent 0 4px,#ffffff06 4px 5px),radial-gradient(ellipse at 60% 30%,#234479,#081a38 90%)}
+.club-intro .shell {padding-block:clamp(46px,7vh,90px)}
+.club-film {position:absolute;inset:0 0 0 49%;background:var(--accent);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);z-index:-1}
+.club-film video {height:100%;width:100%;object-fit:cover;object-position:50% 32%;clip-path:polygon(calc(15% + 6px) 0,100% 0,100% 100%,6px 100%)}
+.club-film button {position:absolute;right:4%;bottom:5%;padding:9px 14px;border:1px solid #fff9;border-radius:30px;background:#081a38cd;color:white;font-size:.875rem;cursor:pointer}
+.club-intro h1,.club main h2 {font:italic 800 clamp(3rem,5vw,5rem)/.95 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase}
+.club-intro h1 {font-size:clamp(5rem,8vw,9rem);margin-bottom:22px;line-height:.88}
+.club-intro h1 em,.club .classes em {color:var(--accent)}
+.club-intro .eyebrow {color:white;font-size:.875rem;letter-spacing:.1em}
+.club-lead {max-width:min(42%,420px);font-size:1.15rem;line-height:1.5;margin-bottom:26px}
+.club-intro .button {background:var(--accent);color:var(--ink)}
+.club-intro .button+.button {background:white}
+.club-intro .button:hover {transform:translateY(-3px)}
+.club-links {display:flex;justify-content:center;gap:clamp(18px,5vw,80px);background:#eff4fa}
+.club-links a {font-weight:700;text-decoration:none;padding:20px 0}
+.club-links a:hover {text-decoration:underline;text-decoration-color:#ec7000;text-underline-offset:5px}
+.club main :is(.local-info,.section) {padding-block:clamp(44px,5vw,80px)}
+.club .timetable {margin-top:30px}
+.club .timetable article:first-child {background:#eff4fa}
+.club .timetable dl {margin-bottom:0}
+.club .timetable div.today {background:#ffead2;color:#081a38;margin-inline:-10px;padding-inline:10px;border-radius:8px;border-color:transparent}
+.club .today dt:after {content:" · Hoje";font-size:.875rem;color:#924100}
+.club .timetable dd {font-variant-numeric:tabular-nums}
+.club .class-row>p {color:#fff;font-size:1rem}
+.club .class-row>img {opacity:.24}
+.club .class-row:hover>img {opacity:.35}
+.club .details-grid h2 {font-size:clamp(2.6rem,4vw,4rem)}
+.club .about {background:#eff4fa}
+.club .about-copy .button {margin-top:26px}
+@media(max-width:980px){
+  .club-intro .button {padding-inline:15px}
+  .club-intro .button-row {justify-content:flex-start;gap:8px}
+}
+@media(max-width:820px){
+  .club {--nav:76px}
+  .club-intro h1 {font-size:4.5rem}
+  .club-intro .button {font-size:.9rem;padding-inline:11px}
+}
+@media(max-width:740px){
+  .club-film {inset:0;background:#081a38;clip-path:none}
+  .club-film video {clip-path:none;object-position:50% 42%;height:78%}
+  .club-film:after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#071a38 0%,#071a38 23%,#071a38d9 37%,transparent 75%),linear-gradient(90deg,#071a388a,transparent 90%)}
+  .club-film button {top:14px;bottom:auto;z-index:1}
+  .club-intro .shell {padding:clamp(185px,28svh,290px) 8px 30px}
+  .club-intro h1 {font-size:clamp(4rem,16vw,5rem);margin-bottom:14px}
+  .club-intro .eyebrow {font-size:.79rem;margin-bottom:16px;letter-spacing:.05em}
+  .club-lead {max-width:38ch;font-size:1rem;margin-bottom:18px}
+  .club-intro .button {min-height:48px;flex:1 1 auto;width:auto}
+  .club-links {display:grid;grid-template-columns:1fr 1fr;gap:0;text-align:center}
+  .club-links a {padding:12px;border:1px solid white}
+  .club .timetable {margin-top:20px}
+  .club .timetable dd {text-align:left}
+  .club .header-inner {gap:6px}
+  .club .site-header .brand {width:min(33vw,140px);box-shadow:none;padding:0}
+}
+
+.club .class-schedule span {color:#ffffffdf;font-size:.875rem}
+.club .class-schedule strong+span {margin-top:8px}
+.club .jump-class {background:linear-gradient(110deg,#ff982e24,transparent 65%)}
+.club .timetable dl+p {margin:14px 0 0;font-size:1rem}
+.club .timetable .jump-note {color:var(--yellow)}
+.club .timetable dd {line-height:1.65}
+
+.club .details-grid article>p:not(.eyebrow) {line-height:1.55;margin-bottom:16px}
+.club-prices {width:100%;border-collapse:collapse;margin:24px 0 16px;font-variant-numeric:tabular-nums}
+.club-prices caption {text-align:left;font-size:1.2rem;font-weight:800;margin-bottom:10px}
+.club-prices th,.club-prices td {padding:10px 6px;border-bottom:1px solid var(--line);text-align:right}
+.club-prices th:first-child {text-align:left}
+.club-prices thead {background:#eff4fa}
+.club-prices tbody th {font-weight:500}
+.club-prices td {font-weight:700;white-space:nowrap}
+.club #precos .button {margin-top:16px}
+@media(max-width:480px){
+  .club-prices {font-size:.875rem}
+  .club-prices th,.club-prices td {padding:10px 3px}
+}
